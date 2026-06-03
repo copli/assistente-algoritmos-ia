@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistente IA para Algoritmos e Programação</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">IA</div>
+        <div>
+          <h1>Assistente ALP</h1>
+          <p>Algoritmos e Programação</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menu principal">
+        <button class="menu-item active" data-section="chat">💬 Assistente</button>
+        <button class="menu-item" data-section="prompts">🧠 Banco de Prompts</button>
+        <button class="menu-item" data-section="exercicios">📝 Exercícios Guiados</button>
+        <button class="menu-item" data-section="teste-mesa">📊 Teste de Mesa</button>
+        <button class="menu-item" data-section="correcao">🛠 Correção de Erros</button>
+        <button class="menu-item" data-section="relatorio">📁 Evidências</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="label">Dificuldade escolhida</span>
+        <select id="focoSelect">
+          <option value="variaveis">Variáveis</option>
+          <option value="entrada">Entrada, processamento e saída</option>
+          <option value="condicionais">Condicionais</option>
+          <option value="repeticao">Repetição</option>
+          <option value="teste">Teste de mesa</option>
+          <option value="erros">Correção de erros</option>
+        </select>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Projeto Reconhecimento Docente</p>
+        <small>Protótipo para apresentação, página web ou chatbot orientado.</small>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Protótipo funcional</p>
+          <h2 id="sectionTitle">Assistente de Estudos com IA</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnPrint" class="ghost">Imprimir relatório</button>
+          <button id="btnTheme" class="ghost">Alternar tema</button>
+        </div>
+      </header>
+
+      <section id="chat" class="section active-section">
+        <div class="hero-grid">
+          <div class="hero-card large">
+            <p class="eyebrow">Objetivo</p>
+            <h3>Ajudar o aluno a compreender algoritmos passo a passo</h3>
+            <p>O assistente orienta sem entregar tudo de imediato: faz perguntas, mostra pistas, explica conceitos e ajuda o estudante a testar sua própria solução.</p>
+            <div class="chips">
+              <span>Variáveis</span><span>Entrada</span><span>Condicionais</span><span>Repetição</span><span>Teste de mesa</span><span>Debug</span>
+            </div>
+          </div>
+          <div class="hero-card metric">
+            <strong id="promptCount">0</strong>
+            <span>prompts prontos</span>
+          </div>
+          <div class="hero-card metric">
+            <strong id="interactionCount">0</strong>
+            <span>interações simuladas</span>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div>
+                <h3>Chat orientado</h3>
+                <p>Escolha um tipo de ajuda e envie uma dúvida.</p>
+              </div>
+              <select id="modoAssistente">
+                <option value="explicar">Explicar conceito</option>
+                <option value="pista">Dar pistas</option>
+                <option value="corrigir">Corrigir algoritmo</option>
+                <option value="teste">Gerar teste de mesa</option>
+                <option value="desafio">Criar desafio parecido</option>
+              </select>
+            </div>
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+              <div class="message bot">
+                <strong>Assistente:</strong>
+                <p>Olá! Escreva sua dúvida sobre algoritmos. Posso ajudar com variáveis, entrada/processamento/saída, condicionais, repetição, teste de mesa ou correção de erros.</p>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <textarea id="studentInput" placeholder="Ex.: Não entendi como usar SE/SENÃO para verificar se um número é par ou ímpar."></textarea>
+              <button id="sendBtn">Enviar</button>
+            </div>
+          </div>
+
+          <aside class="assistant-tools">
+            <h3>Comandos rápidos</h3>
+            <button class="quick" data-text="Explique o que são variáveis usando um exemplo do cotidiano.">Explicar variáveis</button>
+            <button class="quick" data-text="Ajude-me a criar um algoritmo com entrada, processamento e saída.">Entrada, processamento e saída</button>
+            <button class="quick" data-text="Dê pistas para resolver um algoritmo com estrutura condicional.">Pistas sobre condicionais</button>
+            <button class="quick" data-text="Monte um teste de mesa para um algoritmo com contador e acumulador.">Teste de mesa</button>
+            <button class="quick" data-text="Analise este pseudocódigo e encontre possíveis erros.">Correção de erros</button>
+
+            <div class="rubric-card">
+              <h4>Critérios de qualidade</h4>
+              <ul>
+                <li>Resposta clara e adequada ao nível do aluno.</li>
+                <li>Não resolve tudo sem orientar o raciocínio.</li>
+                <li>Usa exemplos próximos da realidade.</li>
+                <li>Apresenta pistas, perguntas e validação.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="prompts" class="section">
+        <div class="section-intro">
+          <p class="eyebrow">Banco de Prompts</p>
+          <h3>Prompts prontos para testar com a IA</h3>
+          <p>Os grupos podem adaptar estes comandos conforme a dificuldade escolhida.</p>
+        </div>
+        <div id="promptGrid" class="card-grid"></div>
+      </section>
+
+      <section id="exercicios" class="section">
+        <div class="section-intro">
+          <p class="eyebrow">Exercícios Guiados</p>
+          <h3>Roteiro de aprendizagem por etapas</h3>
+        </div>
+        <div class="wizard">
+          <div class="steps">
+            <button class="step active" data-step="0">1. Entender</button>
+            <button class="step" data-step="1">2. Planejar</button>
+            <button class="step" data-step="2">3. Escrever</button>
+            <button class="step" data-step="3">4. Testar</button>
+          </div>
+          <div id="wizardContent" class="wizard-content"></div>
+        </div>
+      </section>
+
+      <section id="teste-mesa" class="section">
+        <div class="section-intro">
+          <p class="eyebrow">Teste de Mesa</p>
+          <h3>Simulador simples para acompanhar variáveis</h3>
+        </div>
+        <div class="tool-grid">
+          <div class="panel">
+            <label for="mesaValores">Digite valores separados por vírgula</label>
+            <input id="mesaValores" value="5, 8, 2, 10" />
+            <label for="mesaOperacao">Operação</label>
+            <select id="mesaOperacao">
+              <option value="soma">Somar valores</option>
+              <option value="maior">Encontrar maior valor</option>
+              <option value="pares">Contar pares</option>
+            </select>
+            <button id="gerarMesa">Gerar teste de mesa</button>
+          </div>
+          <div class="panel table-panel">
+            <table id="mesaTabela">
+              <thead><tr><th>Passo</th><th>Valor lido</th><th>Variável principal</th><th>Explicação</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="correcao" class="section">
+        <div class="section-intro">
+          <p class="eyebrow">Correção de Erros</p>
+          <h3>Analisador didático de pseudocódigo</h3>
+        </div>
+        <div class="tool-grid">
+          <div class="panel">
+            <label for="codigoAluno">Cole o pseudocódigo do aluno</label>
+            <textarea id="codigoAluno" class="code-box">algoritmo "media"
+var
+nota1, nota2, media: real
+inicio
+leia(nota1)
+leia(nota2)
+media <- nota1 + nota2 / 2
+se media >= 6 entao
+escreva("Aprovado")
+fimse
+fimalgoritmo</textarea>
+            <button id="analisarCodigo">Analisar código</button>
+          </div>
+          <div id="resultadoAnalise" class="panel feedback"></div>
+        </div>
+      </section>
+
+      <section id="relatorio" class="section">
+        <div class="section-intro">
+          <p class="eyebrow">Evidências do protótipo</p>
+          <h3>Registro para entrega do projeto</h3>
+        </div>
+        <div class="report-grid">
+          <div class="report-card">
+            <h4>Produto final</h4>
+            <p>Página web com assistente orientado para estudo de algoritmos.</p>
+          </div>
+          <div class="report-card">
+            <h4>Prints sugeridos</h4>
+            <p>Tela inicial, banco de prompts, chat funcionando, teste de mesa e correção de erros.</p>
+          </div>
+          <div class="report-card">
+            <h4>Como apresentar</h4>
+            <p>Demonstrar uma dúvida real de aluno, aplicar um prompt e mostrar a resposta orientada.</p>
+          </div>
+          <div class="report-card">
+            <h4>Melhorias futuras</h4>
+            <p>Integrar com API de IA, salvar histórico dos alunos e criar relatórios automáticos.</p>
+          </div>
+        </div>
+
+        <div class="panel checklist">
+          <h4>Checklist de entrega</h4>
+          <label><input type="checkbox"> Protótipo final testado</label>
+          <label><input type="checkbox"> Screenshots das telas principais</label>
+          <label><input type="checkbox"> Banco de prompts organizado</label>
+          <label><input type="checkbox"> Tabela de testes preenchida</label>
+          <label><input type="checkbox"> Apresentação do funcionamento preparada</label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
